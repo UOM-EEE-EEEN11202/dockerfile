@@ -1,7 +1,7 @@
 # Set versions
-ARG UV_VERSION=0.12.1
-ARG PYTHON_VERSION=3.14
-ARG RUST_VERSION=1.97.0
+ARG UV_VERSION=0.13.13
+ARG PYTHON_VERSION=3.15
+ARG RUST_VERSION=1.100.1
 ARG UBUNTU_VERSION=26.04
 # ARG UBUNTU_VERSION=latest
 
@@ -41,7 +41,7 @@ RUN groupadd --gid "${USER_GID}" "${USERNAME}" \
     && useradd --uid "${USER_UID}" --gid "${USER_GID}" -m "${USERNAME}"
 
 
-# Install git, C/C++, Python, and locale setup in one layer.
+# Install git, C/C++, and locale setup in one layer.
 RUN export DEBIAN_FRONTEND=noninteractive \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -52,7 +52,6 @@ RUN export DEBIAN_FRONTEND=noninteractive \
         clang clangd lld llvm lldb \
         git expect \
         curl \
-        "python${PYTHON_VERSION}" "python${PYTHON_VERSION}-venv" "python${PYTHON_VERSION}-dev" python3-pip \
         jq \
         vim \
         dos2unix \
@@ -77,6 +76,7 @@ RUN SNIPPET="export PROMPT_COMMAND='history -a' && export HISTFILE=/commandhisto
 
 
 # Install uv from a pinned image stage for better reproducibility.
+# No system level Python is installed, users have to install via uv
 COPY --from=uv-binary /uv /usr/local/bin/uv
 ENV UV_LINK_MODE=copy \
     UV_PYTHON=python${PYTHON_VERSION} \
