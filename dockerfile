@@ -1,7 +1,7 @@
 # Set versions
 ARG UV_VERSION=0.13.13
 ARG PYTHON_VERSION=3.15
-ARG RUST_VERSION=1.97.0
+ARG RUST_VERSION=1.100.1
 ARG UBUNTU_VERSION=26.04
 # ARG UBUNTU_VERSION=latest
 
@@ -56,6 +56,8 @@ RUN export DEBIAN_FRONTEND=noninteractive \
         vim \
         dos2unix \
         zstd \
+        ca-certificates \
+    && update-ca-certificates \
     && sed -i -e 's/# en_GB.UTF-8 UTF-8/en_GB.UTF-8 UTF-8/' /etc/locale.gen \
     && dpkg-reconfigure --frontend=noninteractive locales \
     && update-locale LANG=en_GB.UTF-8 \
